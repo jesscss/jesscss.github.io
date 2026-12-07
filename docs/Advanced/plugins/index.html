@@ -5,7 +5,7 @@
 <meta name="generator" content="Docusaurus v3.8.1">
 <title data-rh="true">Writing a plugin | Jess</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://jesscss.github.io/docs/Advanced/plugins"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Writing a plugin | Jess"><meta data-rh="true" name="description" content="Jess does not (yet) have a formally-specified plugin API. This page documents the"><meta data-rh="true" property="og:description" content="Jess does not (yet) have a formally-specified plugin API. This page documents the"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://jesscss.github.io/docs/Advanced/plugins"><link data-rh="true" rel="alternate" href="https://jesscss.github.io/docs/Advanced/plugins" hreflang="en"><link data-rh="true" rel="alternate" href="https://jesscss.github.io/docs/Advanced/plugins" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Plugins","item":"https://jesscss.github.io/docs/Advanced/plugins"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="Jess RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="Jess Atom Feed"><link rel="stylesheet" href="/assets/css/styles.012d39f0.css">
-<script src="/assets/js/runtime~main.d50bfe83.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.872f9ac0.js" defer="defer"></script>
 <script src="/assets/js/main.539ab568.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -91,6 +91,13 @@ that cover that file, already worked out for your language: its
 settings under <code>language.&lt;your language&gt;</code>), read them over the factory&#x27;s
 options: they win where they set a value. <code>sourceConfigFile</code> names the <code>styles.config</code> they
 came from, so an invalid value it set can name that file.</p>
+<p>A plugin that exposes <code>ownSettings</code> (the options it was built with, such as
+<code>lessPlugin({ strict: true })</code>) hands them to the host as the lowest place those
+settings come from, under <code>compile</code>. A host that implements <code>sourceOptions</code>
+must pass the parsing plugin&#x27;s <code>ownSettings</code> as its third argument,
+<code>pluginSettings</code>, and resolve them with the rest, so that the most specific
+place that sets <code>strict</code> decides it. A host that drops them loses the
+plugin&#x27;s own <code>strict</code>.</p>
 <p>Give the plugin a <code>valueEvaluator</code> (built with <code>buildEvaluator</code>) for your
 language&#x27;s built-in functions and value semantics. Each document is evaluated
 with its own plugin&#x27;s evaluator, so a <code>.less</code> file imported by a <code>.jess</code> file
